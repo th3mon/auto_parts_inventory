@@ -5,11 +5,12 @@ namespace Catalog.Api.Tests.Services;
 
 public class PartsServiceTests
 {
+    private readonly PartsService service = new();
+
     [Fact]
     public void GetById_WhenPartExists_ReturnsPart()
     {
         // Arrange
-        var service = new PartsService();
         var expected = service.GetAll().First();
 
         // Act
@@ -23,9 +24,6 @@ public class PartsServiceTests
     [Fact]
     public void GetById_WhenPartDoesNotExist_ReturnsNull()
     {
-        // Arrange
-        var service = new PartsService();
-
         // Act
         var actual = service.GetById(Guid.NewGuid());
 
@@ -37,7 +35,6 @@ public class PartsServiceTests
     public void Add_WhenPartIsNew_StoresPart()
     {
         // Arrange
-        var service = new PartsService();
         var expected = new Part()
         {
             Id = Guid.NewGuid(),
@@ -60,7 +57,6 @@ public class PartsServiceTests
     public void Update_WhenPartExists_UpdatesPart()
     {
         // Arrange
-        var service = new PartsService();
         var id = service.GetAll().First().Id;
 
         var expected = new Part
@@ -91,7 +87,6 @@ public class PartsServiceTests
     public void Update_WhenPartDoesNotExist_ReturnsFalse()
     {
         // Arrange
-        var service = new PartsService();
         var expected = new Part()
         {
             Id = Guid.NewGuid(),
